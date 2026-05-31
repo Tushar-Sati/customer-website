@@ -1,0 +1,512 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════
+   Dinesh Electronics Premium Design System
+   Inspired by: Apple Service / Samsung Care / Linear / Urban Company
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ─── Brand Palette ─── */
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+
+  /* ─── Accent (Electric Cyan) ─── */
+  --color-accent-400: #22d3ee;
+  --color-accent-500: #06b6d4;
+  --color-accent-600: #0891b2;
+
+  /* ─── Success / Warning / Error ─── */
+  --color-success-500: #22c55e;
+  --color-warning-500: #f59e0b;
+  --color-error-500: #ef4444;
+
+  /* ─── Surfaces (Dark Theme) ─── */
+  --color-surface-0: #030712;
+  --color-surface-50: #0a0f1a;
+  --color-surface-100: #111827;
+  --color-surface-200: #1f2937;
+  --color-surface-300: #374151;
+  --color-surface-400: #4b5563;
+
+  /* ─── Typography ─── */
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* ─── Animation ─── */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── Base Reset & Theme ─── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-surface-0);
+  color: #e5e7eb;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: #fff;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface-0);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-300);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-500);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Glass Effects
+   ═══════════════════════════════════════════════════════════════ */
+.glass {
+  background: rgba(17, 24, 39, 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-light {
+  background: rgba(30, 41, 59, 0.4);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(17, 24, 39, 0.8), rgba(30, 41, 59, 0.4));
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.4s var(--ease-spring);
+}
+
+.glass-card:hover {
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: 0 8px 32px rgba(59, 130, 246, 0.1), 0 0 0 1px rgba(59, 130, 246, 0.1);
+  transform: translateY(-2px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Gradient Text
+   ═══════════════════════════════════════════════════════════════ */
+.gradient-text {
+  background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-brand {
+  background: linear-gradient(135deg, #3b82f6 0%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-warm {
+  background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Premium Buttons
+   ═══════════════════════════════════════════════════════════════ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-spring);
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(37, 99, 235, 0.4);
+}
+
+.btn-primary:hover::before {
+  opacity: 1;
+}
+
+.btn-primary span {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: transparent;
+  color: #e5e7eb;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-spring);
+  text-decoration: none;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(59, 130, 246, 0.5);
+  transform: translateY(-1px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Animated Gradient Orbs (Background)
+   ═══════════════════════════════════════════════════════════════ */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  pointer-events: none;
+  animation: orbFloat 20s ease-in-out infinite;
+}
+
+.orb-blue {
+  background: radial-gradient(circle, #3b82f6, transparent 70%);
+}
+
+.orb-purple {
+  background: radial-gradient(circle, #8b5cf6, transparent 70%);
+}
+
+.orb-cyan {
+  background: radial-gradient(circle, #06b6d4, transparent 70%);
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -40px) scale(1.1); }
+  50% { transform: translate(-20px, 20px) scale(0.95); }
+  75% { transform: translate(40px, 30px) scale(1.05); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Grid Pattern Overlay
+   ═══════════════════════════════════════════════════════════════ */
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Pulse Ring Animation
+   ═══════════════════════════════════════════════════════════════ */
+.pulse-ring {
+  position: relative;
+}
+
+.pulse-ring::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid rgba(59, 130, 246, 0.4);
+  animation: pulseRing 2s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0%, 100% { opacity: 0; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.02); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Shimmer / Skeleton Loading
+   ═══════════════════════════════════════════════════════════════ */
+.shimmer {
+  background: linear-gradient(90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Noise texture overlay
+   ═══════════════════════════════════════════════════════════════ */
+.noise::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0.015;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Status Badges
+   ═══════════════════════════════════════════════════════════════ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.badge-blue {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.badge-green {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.badge-amber {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.badge-red {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Form Inputs
+   ═══════════════════════════════════════════════════════════════ */
+.input-field {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background: rgba(17, 24, 39, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: #e5e7eb;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  transition: all 0.3s var(--ease-spring);
+  outline: none;
+}
+
+.input-field:focus {
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background: rgba(17, 24, 39, 0.8);
+}
+
+.input-field::placeholder {
+  color: rgba(156, 163, 175, 0.6);
+}
+
+textarea.input-field {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Section Layout Helpers
+   ═══════════════════════════════════════════════════════════════ */
+.section-padding {
+  padding: 6rem 1.5rem;
+}
+
+.container-narrow {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.container-wide {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Divider Line
+   ═══════════════════════════════════════════════════════════════ */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  border: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PREMIUM LAYERED BACKGROUND SYSTEM
+   ═══════════════════════════════════════════════════════════════ */
+.bg-premium-layered {
+  position: relative;
+  background-color: #030712;
+  /* Layer 1: Dark gradient (Navy Blue, Electric Blue, Black) */
+  background-image: 
+    linear-gradient(135deg, #020617 0%, #030712 50%, #080711 100%),
+    radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
+  overflow: hidden;
+}
+
+/* Layer 4: Tech circuit-trace pattern overlay */
+.bg-premium-layered::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h80v80H0z' fill='none'/%3E%3Cpath d='M10 20h20v20m10-30v40m20-30h10v20M5 50h40v10m15 0h15m-30 10h20m-60 0h20' stroke='rgba(0,102,255,0.03)' stroke-width='1.5' fill='none'/%3E%3Ccircle cx='30' cy='20' r='2' fill='rgba(0,102,255,0.06)'/%3E%3Ccircle cx='30' cy='40' r='2' fill='rgba(0,102,255,0.06)'/%3E%3Ccircle cx='40' cy='30' r='2' fill='rgba(0,102,255,0.06)'/%3E%3Ccircle cx='70' cy='30' r='2' fill='rgba(0,102,255,0.06)'/%3E%3Ccircle cx='45' cy='60' r='2' fill='rgba(0,102,255,0.06)'/%3E%3C/svg%3E");
+  background-size: 48px 48px, 48px 48px, 160px 160px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bg-led-pixel {
+  background-image: radial-gradient(rgba(0, 102, 255, 0.05) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+/* Layer 5: Light streaks */
+.bg-premium-layered::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(90deg, transparent 40%, rgba(34, 211, 238, 0.02) 45%, rgba(59, 130, 246, 0.02) 50%, transparent 55%);
+  transform: rotate(-15deg) scale(1.5);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.8;
+}
+
+/* Layer 3: Animated floating particles */
+.floating-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: radial-gradient(circle at 30% 40%, rgba(96, 165, 250, 0.08) 1px, transparent 1px),
+                    radial-gradient(circle at 70% 20%, rgba(167, 139, 250, 0.08) 1.5px, transparent 1.5px),
+                    radial-gradient(circle at 50% 80%, rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+                    radial-gradient(circle at 20% 70%, rgba(244, 114, 182, 0.08) 2px, transparent 2px),
+                    radial-gradient(circle at 80% 60%, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+  background-size: 300px 300px;
+  animation: bgParticlesMove 60s linear infinite;
+}
+
+@keyframes bgParticlesMove {
+  from { background-position: 0 0; }
+  to { background-position: 300px 600px; }
+}
+
+/* Layer 6: Glassmorphism blur blobs */
+.blur-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.12;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  z-index: 1;
+}
+
+.blob-blue {
+  background: #3b82f6;
+  width: 600px;
+  height: 600px;
+  animation: blobFloatPrimary 25s ease-in-out infinite alternate;
+}
+
+.blob-purple {
+  background: #8b5cf6;
+  width: 500px;
+  height: 500px;
+  animation: blobFloatSecondary 20s ease-in-out infinite alternate-reverse;
+}
+
+.blob-cyan {
+  background: #06b6d4;
+  width: 400px;
+  height: 400px;
+  animation: blobFloatPrimary 30s ease-in-out infinite alternate;
+}
+
+@keyframes blobFloatPrimary {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(80px, -50px) scale(1.1); }
+  100% { transform: translate(-40px, 60px) scale(0.95); }
+}
+
+@keyframes blobFloatSecondary {
+  0% { transform: translate(0, 0) scale(0.95); }
+  50% { transform: translate(-60px, 80px) scale(1.05); }
+  100% { transform: translate(70px, -40px) scale(1.1); }
+}
+
