@@ -510,3 +510,73 @@ textarea.input-field {
   100% { transform: translate(70px, -40px) scale(1.1); }
 }
 
+/* Admin-only dark surfaces */
+.admin-shell {
+  background: #0b0b15;
+  color: #f8fafc;
+}
+
+.admin-shell .bg-white,
+.admin-shell .bg-surface,
+.admin-shell .bg-surface-2,
+.admin-shell .bg-blue-50,
+.admin-shell .bg-gray-100 {
+  background-color: #171827;
+}
+
+.admin-shell .bg-surface\/50 {
+  background-color: rgba(23, 24, 39, 0.72);
+}
+
+.admin-shell .border-border,
+.admin-shell .border-input,
+.admin-shell .border-blue-100,
+.admin-shell .border-gray-200 {
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+.admin-shell .text-text-primary,
+.admin-shell .text-gray-900,
+.admin-shell .text-gray-800,
+.admin-shell .text-gray-700 {
+  color: #f8fafc;
+}
+
+.admin-shell .text-text-secondary,
+.admin-shell .text-gray-600 {
+  color: #cbd5e1;
+}
+
+.admin-shell .text-text-muted,
+.admin-shell .text-gray-500 {
+  color: #94a3b8;
+}
+
+.admin-shell .text-blue-800 {
+  color: #bfdbfe;
+}
+
+.admin-shell input,
+.admin-shell select,
+.admin-shell textarea {
+  background-color: #121320;
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #f8fafc;
+}
+
+.admin-shell input::placeholder,
+.admin-shell textarea::placeholder {
+  color: #64748b;
+}
+
+.admin-shell option {
+  background-color: #121320;
+  color: #f8fafc;
+}
+
+.admin-shell button:disabled,
+.admin-shell [aria-disabled="true"] {
+  background-color: #1b1c2c;
+  color: #94a3b8;
+  border-color: rgba(148, 163, 184, 0.18);
+}

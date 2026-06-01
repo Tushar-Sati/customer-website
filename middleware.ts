@@ -10,6 +10,14 @@ export async function middleware(request: NextRequest) {
   });
 
   const path = request.nextUrl.pathname;
+  const host = request.headers.get('host') || '';
+  const isAdminDeployment =
+    process.env.DEPLOYMENT_TARGET === 'admin' ||
+    host.includes('techfixpro-admin');
+
+  if (isAdminDeployment && path === '/') {
+    return NextResponse.redirect(new URL('/admin/login', request.url));
+  }
   
   // Only protect /admin routes (excluding /admin/login)
   if (path.startsWith('/admin') && path !== '/admin/login') {
@@ -49,5 +57,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*'],
+  matcher: ['/', '/admin/:path*'],
 };
